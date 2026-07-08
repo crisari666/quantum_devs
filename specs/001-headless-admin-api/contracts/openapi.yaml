@@ -280,6 +280,7 @@ components:
         name: { type: string }
         iconKey: { type: string }
         category: { type: string }
+        image: { type: string, nullable: true }
     TechnologyWrite:
       type: object
       required: [name, iconKey, category]
@@ -287,6 +288,7 @@ components:
         name: { type: string }
         iconKey: { type: string }
         category: { type: string }
+        image: { type: string, nullable: true }
     ProjectPublic:
       type: object
       required: [title, description, url, images, featured, technologies]

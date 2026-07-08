@@ -31,3 +31,5 @@ Thumbs.db
 # User uploads (local dev)
 backend/uploads/
 .cursor/
+# Added by code-review-graph
+.code-review-graph/

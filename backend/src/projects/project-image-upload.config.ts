@@ -24,7 +24,7 @@ export const projectImagesMulterOptions = {
       cb(null, `${randomUUID()}${safeImageExt(file.originalname)}`);
     },
   }),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 15 * 1024 * 1024 },
   fileFilter: (_req: Request, file: Express.Multer.File, cb: FileFilterCallback) => {
     cb(null, isAllowedImageMime(file.mimetype));
   },

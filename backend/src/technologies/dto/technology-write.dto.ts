@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsString, MaxLength, MinLength } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 
 export class TechnologyWriteDto {
   @ApiProperty()
@@ -19,4 +19,10 @@ export class TechnologyWriteDto {
   @MinLength(1)
   @MaxLength(80)
   category!: string;
+
+  @ApiPropertyOptional({ description: 'Server path or URL for technology image' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2048)
+  image?: string;
 }

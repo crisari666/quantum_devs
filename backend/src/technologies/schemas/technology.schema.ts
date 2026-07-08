@@ -16,6 +16,9 @@ export class Technology {
 
   @Prop({ required: true })
   category!: string;
+
+  @Prop()
+  image?: string;
 }
 
 export const TechnologySchema = SchemaFactory.createForClass(Technology);

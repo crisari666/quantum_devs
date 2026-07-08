@@ -7,10 +7,14 @@ import { join } from 'path';
 import { AppModule } from './app.module';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { PROJECT_IMAGES_DIR } from './projects/project-image-upload.config';
+import { TECHNOLOGY_IMAGES_DIR } from './technologies/technology-image-upload.config';
 
 async function bootstrap() {
   if (!existsSync(PROJECT_IMAGES_DIR)) {
     mkdirSync(PROJECT_IMAGES_DIR, { recursive: true });
+  }
+  if (!existsSync(TECHNOLOGY_IMAGES_DIR)) {
+    mkdirSync(TECHNOLOGY_IMAGES_DIR, { recursive: true });
   }
 
   const app = await NestFactory.create<NestExpressApplication>(AppModule);

@@ -63,6 +63,7 @@ export class TechnologiesService {
       nameNormalized,
       iconKey: dto.iconKey.trim(),
       category: dto.category.trim(),
+      image: dto.image?.trim() || undefined,
     });
   }
 
@@ -85,6 +86,7 @@ export class TechnologiesService {
     tech.nameNormalized = nameNormalized;
     tech.iconKey = dto.iconKey.trim();
     tech.category = dto.category.trim();
+    tech.image = dto.image?.trim() || undefined;
     return tech.save();
   }
 
@@ -110,6 +112,7 @@ export class TechnologiesService {
       name: doc.name,
       iconKey: doc.iconKey,
       category: doc.category,
+      ...(doc.image ? { image: doc.image } : {}),
     };
   }
 }
