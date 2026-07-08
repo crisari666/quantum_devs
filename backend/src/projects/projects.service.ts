@@ -16,9 +16,9 @@ export class ProjectsService {
 
   async findAllPublicPopulated(): Promise<ProjectDocument[]> {
     return this.projectModel
-      .find()
+      .find({ featured: true })
       .populate('technologies')
-      .sort({ featured: -1, createdAt: -1 })
+      .sort({ createdAt: -1 })
       .exec();
   }
 

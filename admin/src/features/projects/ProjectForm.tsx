@@ -306,7 +306,7 @@ export function ProjectForm() {
 
         <label className="flex items-center gap-2 text-sm text-slate-200">
           <input type="checkbox" {...register('featured')} />
-          Featured
+          Display on portfolio
         </label>
 
         <fieldset className="rounded-md border border-slate-800 p-3">

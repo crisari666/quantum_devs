@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/Button';
 import { Spinner } from '../../components/Spinner';
+import { Switch } from '../../components/Switch';
 import { TableSkeleton } from '../../components/TableSkeleton';
 import { ApiError, apiJson } from '../../lib/api';
 import { useAppSelector } from '../../store/hooks';
@@ -36,7 +37,8 @@ export function ProjectsPage() {
   const [limit] = useState(10);
   const [q, setQ] = useState('');
   const [technologyId, setTechnologyId] = useState('');
-  const [featured, setFeatured] = useState<'any' | 'true' | 'false'>('any');
+  const [displayFilter, setDisplayFilter] = useState<'any' | 'true' | 'false'>('any');
+  const [togglingId, setTogglingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!token) {
@@ -55,10 +57,10 @@ export function ProjectsPage() {
       if (technologyId) {
         params.set('technologyId', technologyId);
       }
-      if (featured === 'true') {
+      if (displayFilter === 'true') {
         params.set('featured', 'true');
       }
-      if (featured === 'false') {
+      if (displayFilter === 'false') {
         params.set('featured', 'false');
       }
       const res = await apiJson<PaginatedProjects>(`/admin/projects?${params.toString()}`, {
@@ -70,7 +72,7 @@ export function ProjectsPage() {
     } finally {
       setLoading(false);
     }
-  }, [token, page, limit, q, technologyId, featured]);
+  }, [token, page, limit, q, technologyId, displayFilter]);
 
   useEffect(() => {
     void load();
@@ -89,6 +91,44 @@ export function ProjectsPage() {
       }
     })();
   }, [token]);
+
+  const toggleDisplay = async (project: ProjectRow, displayed: boolean) => {
+    if (!token) {
+      return;
+    }
+    setTogglingId(project._id);
+    setError(null);
+    try {
+      await apiJson(`/admin/projects/${project._id}`, {
+        method: 'PUT',
+        token,
+        body: JSON.stringify({
+          title: project.title,
+          description: project.description,
+          url: project.url,
+          featured: displayed,
+          technologyIds: project.technologies.map((t) => t._id),
+          images: project.images,
+          githubUrl: project.githubUrl ?? undefined,
+        }),
+      });
+      setData((current) =>
+        current
+          ? {
+              ...current,
+              items: current.items.map((item) =>
+                item._id === project._id ? { ...item, featured: displayed } : item,
+              ),
+            }
+          : current,
+      );
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : 'Failed to update display');
+      await load();
+    } finally {
+      setTogglingId(null);
+    }
+  };
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8">
@@ -137,18 +177,18 @@ export function ProjectsPage() {
           </select>
         </label>
         <label className="flex flex-col gap-1 text-left text-sm text-slate-300">
-          Featured
+          Display on portfolio
           <select
             className="rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100"
-            value={featured}
+            value={displayFilter}
             onChange={(e) => {
-              setFeatured(e.target.value as 'any' | 'true' | 'false');
+              setDisplayFilter(e.target.value as 'any' | 'true' | 'false');
               setPage(1);
             }}
           >
             <option value="any">Any</option>
-            <option value="true">Featured only</option>
-            <option value="false">Not featured</option>
+            <option value="true">Displayed</option>
+            <option value="false">Hidden</option>
           </select>
         </label>
         <div className="flex items-end">
@@ -172,7 +212,7 @@ export function ProjectsPage() {
             <thead className="bg-slate-900/80 text-xs uppercase text-slate-400">
               <tr>
                 <th className="px-3 py-2">Title</th>
-                <th className="px-3 py-2">Featured</th>
+                <th className="px-3 py-2">Display</th>
                 <th className="px-3 py-2">Technologies</th>
                 <th className="px-3 py-2">Actions</th>
               </tr>
@@ -181,7 +221,19 @@ export function ProjectsPage() {
               {data.items.map((p) => (
                 <tr key={p._id} className="hover:bg-slate-900/50">
                   <td className="px-3 py-2 text-slate-100">{p.title}</td>
-                  <td className="px-3 py-2">{p.featured ? 'Yes' : 'No'}</td>
+                  <td className="px-3 py-2">
+                    <div className="flex items-center gap-2">
+                      <Switch
+                        checked={p.featured}
+                        disabled={togglingId === p._id}
+                        label={`${p.featured ? 'Hide' : 'Show'} ${p.title} on portfolio`}
+                        onCheckedChange={(checked) => void toggleDisplay(p, checked)}
+                      />
+                      <span className="text-xs text-slate-400">
+                        {p.featured ? 'Visible' : 'Hidden'}
+                      </span>
+                    </div>
+                  </td>
                   <td className="px-3 py-2 text-slate-300">
                     {p.technologies.map((t) => t.name).join(', ') || '—'}
                   </td>

@@ -50,4 +50,29 @@ describe('Headless flow (e2e)', () => {
     expect(pub.body[0].title).toBe('Public Project');
     expect(pub.body[0].technologies[0].name).toBe('Go');
   });
+
+  it('projects with display off are hidden from public GET', async () => {
+    const login = await request(app.getHttpServer())
+      .post('/api/auth/login')
+      .send({ email: 'admin@test.dev', password: 'password12' })
+      .expect(201);
+    const token = login.body.accessToken as string;
+
+    await request(app.getHttpServer())
+      .post('/api/admin/projects')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        title: 'Hidden Project',
+        description: 'Not shown',
+        url: 'https://example.org/hidden',
+        featured: false,
+        technologyIds: [],
+      })
+      .expect(201);
+
+    const pub = await request(app.getHttpServer())
+      .get('/api/projects')
+      .expect(200);
+    expect(pub.body).toEqual([]);
+  });
 });
