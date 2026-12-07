@@ -13,8 +13,11 @@ export function ProtectedLayout() {
       <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <nav className="flex flex-wrap items-center gap-4 text-sm">
-            <Link className="font-semibold text-white" to="/projects">
-              CMS Admin
+            <Link className="font-semibold text-white" to="/dropshipping">
+              Quantum Admin
+            </Link>
+            <Link className="text-slate-300 hover:text-white" to="/dropshipping">
+              Dropshipping
             </Link>
             <Link className="text-slate-300 hover:text-white" to="/projects">
               Projects

@@ -1,18 +1,12 @@
-# Admin dashboard
+# Quantum Admin (Vite + React)
 
-Vite + React + TypeScript + Redux Toolkit + Tailwind + React Hook Form + Zod.
+Admin SPA for the portfolio CMS and the **dropshipping MVP** panel.
 
 ## Setup
 
-1. Copy `.env.example` to `.env` and set `VITE_API_BASE_URL` to the NestJS API base (for example `http://localhost:3000/api`).
-2. `npm install`
-3. `npm run dev`
+1. Copy `.env.example` to `.env` (`VITE_API_BASE_URL=http://localhost:3000/api`).
+2. Start the Nest backend (see `../backend/README.md` and `../docs/dropshipping-mvp.md`).
+3. `npm install`
+4. `npm run dev` → [http://localhost:5173](http://localhost:5173)
 
-Sign in with the seeded administrator from the backend `.env` (`ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD`).
-
-## Scripts
-
-- `npm run dev` — local dev server
-- `npm run build` — production build
-- `npm run preview` — preview production build
-- `npm run lint` — ESLint
+Sign in with the seeded admin, then open **Dropshipping** for search, pipeline, approvals, marketing and budget.
